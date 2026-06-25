@@ -1,0 +1,33 @@
+﻿@using ReservasHabitacionesWeb.Models
+
+<div class="custom-card">
+    <h4>Reserva #@Reserva.ReservaId</h4>
+    <p><strong>Cliente:</strong> @Reserva.NombreCliente</p>
+    <p><strong>Teléfono:</strong> @Reserva.TelefonoCliente</p>
+    <p><strong>Entrada:</strong> @Reserva.FechaEntrada.ToShortDateString()</p>
+    <p><strong>Salida:</strong> @Reserva.FechaSalida.ToShortDateString()</p>
+    <p><strong>Personas:</strong> @Reserva.CantidadPersonas</p>
+    <p><strong>Estado:</strong> @Reserva.EstadoReserva</p>
+
+    @if (Reserva.Habitacion != null)
+    {
+        <p><strong>Habitación:</strong> @Reserva.Habitacion.Numero - @Reserva.Habitacion.Tipo</p>
+    }
+
+    <button class="btn-primary-custom" @onclick="SeleccionarReserva">
+        Seleccionar
+    </button>
+</div>
+
+@code {
+    [Parameter]
+    public Reserva Reserva { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<Reserva> OnReservaSeleccionada { get; set; }
+
+    private async Task SeleccionarReserva()
+    {
+        await OnReservaSeleccionada.InvokeAsync(Reserva);
+    }
+}

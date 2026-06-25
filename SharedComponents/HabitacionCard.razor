@@ -1,0 +1,26 @@
+﻿@using ReservasHabitacionesWeb.Models
+
+<div class="custom-card">
+    <h4>Habitación @Habitacion.Numero</h4>
+    <p><strong>Tipo:</strong> @Habitacion.Tipo</p>
+    <p><strong>Capacidad:</strong> @Habitacion.Capacidad personas</p>
+    <p><strong>Precio:</strong> RD$ @Habitacion.PrecioPorNoche</p>
+    <p><strong>Estado:</strong> @Habitacion.Estado</p>
+
+    <button type="button" class="btn-primary-custom" @onclick="SeleccionarHabitacion">
+        Seleccionar
+    </button>
+</div>
+
+@code {
+    [Parameter]
+    public Habitacion Habitacion { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<Habitacion> OnHabitacionSeleccionada { get; set; }
+
+    private async Task SeleccionarHabitacion()
+    {
+        await OnHabitacionSeleccionada.InvokeAsync(Habitacion);
+    }
+}

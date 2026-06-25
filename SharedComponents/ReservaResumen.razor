@@ -1,0 +1,14 @@
+﻿@using ReservasHabitacionesWeb.Models
+
+<div class="summary-box">
+    <h4>Resumen de Reservas</h4>
+
+    <p><strong>Total:</strong> @Reservas.Count</p>
+    <p><strong>Confirmadas:</strong> @Reservas.Count(r => r.EstadoReserva == "Confirmada")</p>
+    <p><strong>Modificadas:</strong> @Reservas.Count(r => r.EstadoReserva == "Modificada")</p>
+</div>
+
+@code {
+    [Parameter]
+    public List<Reserva> Reservas { get; set; } = new();
+}

@@ -1,0 +1,72 @@
+﻿@page "/habitaciones"
+@rendermode InteractiveServer
+@using ReservasHabitacionesWeb.Models
+@using ReservasHabitacionesWeb.Services
+@using ReservasHabitacionesWeb.SharedComponents
+@inject IHabitacionService HabitacionService
+
+<PageTitle>Habitaciones</PageTitle>
+
+<section class="page-header">
+    <h1>Habitaciones</h1>
+    <p>Consulta las habitaciones registradas desde el WebAPI.</p>
+</section>
+
+@if (cargando)
+{
+    <p>Cargando habitaciones...</p>
+}
+else if (habitaciones.Count == 0)
+{
+    <p>No hay habitaciones registradas.</p>
+}
+else
+{
+    <HabitacionResumen Habitaciones="habitaciones" />
+
+    @if (habitacionSeleccionada != null)
+    {
+        <div class="selected-box">
+            <h4>Habitación seleccionada</h4>
+            <p>
+                Seleccionaste la habitación
+                <strong>@habitacionSeleccionada.Numero</strong>, tipo
+                <strong>@habitacionSeleccionada.Tipo</strong>.
+            </p>
+        </div>
+    }
+
+    <div class="cards-container">
+        @foreach (var habitacion in habitaciones)
+        {
+            <div class="custom-card">
+                <h4>Habitación @habitacion.Numero</h4>
+                <p><strong>Tipo:</strong> @habitacion.Tipo</p>
+                <p><strong>Capacidad:</strong> @habitacion.Capacidad personas</p>
+                <p><strong>Precio:</strong> RD$ @habitacion.PrecioPorNoche</p>
+                <p><strong>Estado:</strong> @habitacion.Estado</p>
+
+                <button type="button" class="btn-primary-custom" @onclick="() => MostrarHabitacionSeleccionada(habitacion)">
+                    Seleccionar
+                </button>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<Habitacion> habitaciones = new();
+    private Habitacion? habitacionSeleccionada;
+    private bool cargando = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        habitaciones = await HabitacionService.ObtenerHabitacionesAsync();
+        cargando = false;
+    }
+
+    private void MostrarHabitacionSeleccionada(Habitacion habitacion)
+    {
+        habitacionSeleccionada = habitacion;
+    }
+}

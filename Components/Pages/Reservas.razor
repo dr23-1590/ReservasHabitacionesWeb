@@ -1,0 +1,78 @@
+﻿@page "/reservas"
+@rendermode InteractiveServer
+@using ReservasHabitacionesWeb.Models
+@using ReservasHabitacionesWeb.Services
+@using ReservasHabitacionesWeb.SharedComponents
+@inject IReservaService ReservaService
+
+<PageTitle>Reservas</PageTitle>
+
+<section class="page-header">
+    <h1>Reservas</h1>
+    <p>Consulta las reservas registradas desde el WebAPI.</p>
+</section>
+
+@if (cargando)
+{
+    <p>Cargando reservas...</p>
+}
+else if (reservas.Count == 0)
+{
+    <p>No hay reservas registradas.</p>
+}
+else
+{
+    <ReservaResumen Reservas="reservas" />
+
+    @if (reservaSeleccionada != null)
+    {
+        <div class="selected-box">
+            <h4>Reserva seleccionada</h4>
+            <p>
+                Seleccionaste la reserva de
+                <strong>@reservaSeleccionada.NombreCliente</strong>.
+            </p>
+        </div>
+    }
+
+    <div class="cards-container">
+        @foreach (var reserva in reservas)
+        {
+            <div class="custom-card">
+                <h4>Reserva #@reserva.ReservaId</h4>
+                <p><strong>Cliente:</strong> @reserva.NombreCliente</p>
+                <p><strong>Teléfono:</strong> @reserva.TelefonoCliente</p>
+                <p><strong>Entrada:</strong> @reserva.FechaEntrada.ToShortDateString()</p>
+                <p><strong>Salida:</strong> @reserva.FechaSalida.ToShortDateString()</p>
+                <p><strong>Personas:</strong> @reserva.CantidadPersonas</p>
+                <p><strong>Estado:</strong> @reserva.EstadoReserva</p>
+
+                @if (reserva.Habitacion != null)
+                {
+                    <p><strong>Habitación:</strong> @reserva.Habitacion.Numero - @reserva.Habitacion.Tipo</p>
+                }
+
+                <button type="button" class="btn-primary-custom" @onclick="() => MostrarReservaSeleccionada(reserva)">
+                    Seleccionar
+                </button>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<Reserva> reservas = new();
+    private Reserva? reservaSeleccionada;
+    private bool cargando = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        reservas = await ReservaService.ObtenerReservasAsync();
+        cargando = false;
+    }
+
+    private void MostrarReservaSeleccionada(Reserva reserva)
+    {
+        reservaSeleccionada = reserva;
+    }
+}

@@ -1,0 +1,37 @@
+﻿@page "/"
+
+<PageTitle>Inicio</PageTitle>
+
+<section class="hero-section">
+    <img src="images/hotel.svg" alt="Imagen de hotel" class="hero-image" />
+
+    <div class="hero-content">
+        <h1>Sistema de Reservas de Habitaciones</h1>
+        <p>
+            Plataforma web desarrollada en Blazor para consultar habitaciones y reservas
+            conectándose a un WebAPI en ASP.NET Core.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/habitaciones" class="btn-primary-custom">Ver Habitaciones</a>
+            <a href="/reservas" class="btn-secondary-custom">Ver Reservas</a>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="feature-card">
+        <h3>Habitaciones</h3>
+        <p>Consulta las habitaciones registradas en la base de datos mediante el WebAPI.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Reservas</h3>
+        <p>Visualiza las reservas realizadas y la habitación asociada a cada cliente.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Blazor + WebAPI</h3>
+        <p>El sitio utiliza servicios, inyección de dependencias y comunicación HTTP.</p>
+    </div>
+</section>
